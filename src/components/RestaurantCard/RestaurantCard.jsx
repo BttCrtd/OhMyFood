@@ -1,7 +1,8 @@
 "use client";
 import { useState } from 'react';
 import styled from "styled-components";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+
 
 
 const CardComponent = styled.article`
@@ -9,6 +10,7 @@ const CardComponent = styled.article`
     height: 251px;
     border-radius: 15px;
     background-color: #fff;
+    position: relative;
 `
 
 const CardImage = styled.img`
@@ -31,6 +33,7 @@ const CardInfo = styled.div`
 const CardTextContainer = styled.div`
     display: flex;
     flex-direction: column;
+    flex:1;
 `
 
 
@@ -48,19 +51,36 @@ const CardLocation = styled.p`
 const CardLike = styled.div`
     width: 22px;
     height: 22px;
+    cursor: pointer;
 `
 
-export default function RestaurantCard({ name = 'Thomas', location = 'Paris, Belleville', imgSrc = '/images/restaurants/stil-u2Lp8tXIcjw-unsplash.jpg' }) {
+const NewRestau = styled.p`
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    background-color: #99E2D0;
+    color: #008766;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 2px;
+`
+
+export default function RestaurantCard({ dataRestau }) {
     const [isLiked, setIsLiked] = useState(false);
 
 
     return (
         <CardComponent>
-            <CardImage src={`${imgSrc}`} />
+            <Link href={`/restaurant/${dataRestau.slug}`}>
+            {dataRestau.isNew && <NewRestau>Nouveau</NewRestau>}
+                <CardImage src={dataRestau.image} />
+             </Link>
             <CardInfo>
                 <CardTextContainer>
-                    <CardTitle>{name}</CardTitle>
-                    <CardLocation>{location}</CardLocation>
+                    <CardTitle>{dataRestau.name}</CardTitle>
+                    <CardLocation>{dataRestau.location}</CardLocation>
                 </CardTextContainer>
                 <CardLike>
                     {isLiked ? (
@@ -70,9 +90,8 @@ export default function RestaurantCard({ name = 'Thomas', location = 'Paris, Bel
                         <img src="/icons/Like.svg" alt="liked icon"
                         onClick={() => setIsLiked(!isLiked)}
                     />)}
-                
                 </CardLike>
             </CardInfo>
-        </CardComponent>
+        </CardComponent> 
     )
 }

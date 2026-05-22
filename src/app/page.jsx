@@ -30,9 +30,7 @@ export default function Home() {
             {data.restaurants.map((restaurant) => (
             <RestaurantCard
               key={restaurant.id}
-              name={restaurant.name}
-              location={restaurant.location}
-              imgSrc={restaurant.image}
+              dataRestau={restaurant}
             />
           ))}
           </div>
